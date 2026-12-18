@@ -1,0 +1,60 @@
+[package]
+name = "pied_piper"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.8", features = ["ws"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+futures = "0.3"
+
+libp2p = { version = "0.56", features = [
+    "tokio", "macros",
+    "tcp", "quic", "dns", "websocket",
+    "noise", "yamux",
+    "gossipsub", "kad", "mdns", "identify", "ping",
+    "request-response", "cbor",
+    "relay", "dcutr", "autonat",
+] }
+
+ed25519-dalek = { version = "2", features = ["rand_core", "batch"] }
+rand = "0.8"
+blake3 = "1"
+argon2 = "0.5"
+chacha20poly1305 = "0.10"
+zeroize = { version = "1", features = ["derive"] }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+postcard = { version = "1", features = ["use-std"] }
+bytes = "1"
+
+redb = "2"
+
+zstd = "0.13"
+
+rayon = "1"
+anyhow = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+directories = "5"
+toml = "0.8"
+subtle = "2.6.1"
+
+[dev-dependencies]
+proptest = "1"
+tempfile = "3"
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[dependencies.windows]
+version = "0.58"
+features = [
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+    "Win32_Foundation",
+]
